@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JULIET ROSE - Classic Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Srisakdi:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --princess-pink: #fdf2f8;
+            --dreamy-pink: #fce7f3;
+            --soft-gold: #e2c08d;
+            --royal-white: #ffffff;
+            --text-main: #4a4a4a;
+        }
+        
+        body { 
+            font-family: 'Srisakdi', cursive; 
+            background-color: var(--princess-pink);
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .font-royal { font-family: 'Playfair Display', serif; }
+        .font-script { font-family: 'Pinyon Script', cursive; }
+
+        .page { 
+            display: none; 
+            opacity: 0;
+        }
+        
+        .page.active { 
+            display: flex; 
+            flex-direction: column;
+            opacity: 1;
+            animation: softFade 0.6s ease-in-out forwards; 
+        }
+
+        @keyframes softFade { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .product-card {
+            background: white;
+            border: 2px solid var(--dreamy-pink);
+            border-radius: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--soft-gold); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+        }
+
+        .emoji-container {
+            font-size: 5rem;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #fff, var(--princess-pink));
+        }
+
+        .btn-princess {
+            background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+            color: #9d174d;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+        .btn-princess:hover { transform: scale(1.05); background: var(--soft-gold); color: white; }
+
+        .category-pill {
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: white;
+            border: 1px solid #fce7f3;
+        }
+        .category-pill.active {
+            background: #be185d;
+            color: white;
+            box-shadow: 0 4px 12px rgba(190, 24, 93, 0.3);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .floating-heart {
+            position: absolute;
+            animation: float 3s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-pink-100 px-6 py-4 flex justify-between items-center">
+        <div onclick="showPage('home')" class="cursor-pointer">
+            <h1 class="font-royal text-2xl font-bold text-pink-600 uppercase tracking-tighter">Juliet Rose 👑</h1>
+        </div>
+        <div onclick="showPage('cart')" class="flex items-center gap-2 cursor-pointer bg-pink-500 text-white px-5 py-2 rounded-full hover:bg-pink-600 transition-all shadow-lg">
+            <span class="text-xs font-bold leading-none">Jewelry Box</span>
+            <div class="relative">
+                <span class="text-xl">💎</span>
+                <span id="cart-count-nav" class="absolute -top-2 -right-2 bg-white text-pink-600 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="page active min-h-[80vh] items-center justify-center text-center px-8 relative overflow-hidden">
+        <span class="floating-heart text-4xl left-[10%] top-[20%] opacity-20">💖</span>
+        <span class="floating-heart text-3xl right-[15%] bottom-[30%] opacity-20" style="animation-delay: 1s;">✨</span>
+        
+        <p class="font-script text-5xl text-pink-400 mb-2">Princess Selection</p>
+        <h2 class="font-royal text-6xl md:text-7xl font-bold mb-6 text-pink-600 leading-tight">JULIET ROSE <br><span class="italic text-gray-300">Beyond Dreams</span></h2>
+        
+        <p class="text-gray-400 font-light text-xl md:text-2xl mb-8 max-w-2xl mx-auto italic leading-relaxed px-4">
+            "ความหวานที่รอให้เจ้าหญิงเช่นคุณมาสัมผัส ความละมุน อ่อนหวาน และหรูหราแบบราชนิกุล"
+        </p>
+        
+        <button onclick="showPage('menu')" class="btn-princess px-16 py-6 text-2xl font-bold rounded-full uppercase tracking-widest mb-10 min-w-[280px]">
+            ทางเข้าห้องรับรอง
+        </button>
+    </div>
+
+    <div id="menu" class="page max-w-7xl mx-auto py-16 px-8">
+        <div class="text-center mb-16">
+            <h3 class="font-script text-4xl text-pink-400 mb-2">Royal Favorites</h3>
+            <h2 class="font-royal text-5xl font-bold mb-8 text-pink-800 underline decoration-pink-200 underline-offset-8">ตำรับหวานชาววัง</h2>
+            
+            <div class="flex justify-start md:justify-center gap-4 border-b border-pink-50 pb-6 overflow-x-auto no-scrollbar">
+                <button onclick="filterCategory('all', this)" class="category-pill active px-8 py-3 text-lg">ทั้งหมด</button>
+                <button onclick="filterCategory('cake', this)" class="category-pill px-8 py-3 text-lg">ขนมเค้ก</button>
+                <button onclick="filterCategory('snack', this)" class="category-pill px-8 py-3 text-lg">ของว่าง</button>
+                <button onclick="filterCategory('drink', this)" class="category-pill px-8 py-3 text-lg">เครื่องดื่ม</button>
+            </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-32"></div>
+
+        <div id="float-cart" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-40 hidden w-[90%] max-w-md">
+            <button onclick="showPage('cart')" class="w-full bg-white border-4 border-pink-200 text-pink-600 px-8 py-5 rounded-full shadow-[0_20px_50px_rgba(219,39,119,0.3)] flex items-center justify-center gap-4 hover:scale-105 transition-all">
+                <span class="text-xl font-bold">เช็คกล่องเครื่องประดับ</span>
+                <span id="cart-badge" class="bg-pink-500 text-white px-3 py-1 rounded-full font-bold text-sm">0</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="cart" class="page max-w-3xl mx-auto py-16 px-8">
+        <div class="bg-white p-8 md:p-12 rounded-[4rem] shadow-2xl border-t-[12px] border-pink-300 w-full">
+            <h2 class="font-royal text-4xl mb-10 text-center italic text-pink-700">Jewelry Box Selection</h2>
+            <div id="cart-list" class="space-y-6 mb-12 w-full"></div>
+            
+            <div class="border-t-2 border-dashed border-pink-100 pt-10 space-y-4">
+                <div class="flex justify-between text-gray-400 font-bold text-base tracking-widest uppercase">
+                    <span>มูลค่ารวมเบื้องต้น</span>
+                    <span id="subtotal">0 ฿</span>
+                </div>
+                <div class="flex justify-between text-4xl font-bold font-royal pt-2 text-pink-800">
+                    <span>ยอดรวมสุทธิ</span>
+                    <span id="total-price">0 ฿</span>
+                </div>
+                <button onclick="showPage('success')" id="btn-pay" class="w-full btn-princess py-7 text-2xl font-bold rounded-3xl disabled:opacity-30 mt-10 shadow-xl border-none">
+                    ยืนยันรายการ (Order Now)
+                </button>
+                <button onclick="showPage('menu')" class="w-full text-center text-lg font-bold text-pink-400 mt-6 hover:text-pink-600 transition-colors uppercase">กลับไปเลือกเพิ่ม</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success" class="page min-h-[70vh] items-center justify-center text-center px-8">
+        <div class="text-[8rem] mb-8 animate-pulse">👑✨</div>
+        <h2 class="font-royal text-6xl mb-6 italic text-pink-600">Your Highness</h2>
+        <p class="text-gray-400 text-2xl mb-16 leading-relaxed max-w-md mx-auto">"เราได้รับคำสั่งซื้อแสนหวานของคุณแล้ว เตรียมรอรับความฟินระดับราชนิกุลได้เลยค่ะ"</p>
+        <button onclick="resetApp()" class="btn-princess px-20 py-6 text-xl font-bold rounded-full tracking-[0.2em] uppercase">
+            กลับหน้าแรก
+        </button>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: 'RED VELVET ROSE', price: 145, cat: 'cake', emoji: '🍰' },
+            { id: 2, name: 'CHOCOLATE LUXE', price: 125, cat: 'cake', emoji: '🍫' },
+            { id: 3, name: 'BLUEBERRY SWIRL', price: 135, cat: 'cake', emoji: '🫐' },
+            { id: 4, name: 'STRAWBERRY CREAM', price: 155, cat: 'cake', emoji: '🍓' },
+            { id: 5, name: 'BUTTER CROISSANT', price: 85, cat: 'snack', emoji: '🥐' },
+            { id: 6, name: 'PARISIAN MACARON', price: 120, cat: 'snack', emoji: '🍪' },
+            { id: 7, name: 'ROSE TEA LATTE', price: 95, cat: 'drink', emoji: '☕' },
+            { id: 8, name: 'PEACH SPARKLING', price: 110, cat: 'drink', emoji: '🍹' }
+        ];
+
+        let cart = [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+            if(pageId === 'cart') renderCart();
+        }
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(cat);
+        }
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+            
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card group">
+                        <div class="emoji-container">${p.emoji}</div>
+                        <div class="p-8">
+                            <h4 class="font-royal text-2xl font-bold mb-2">${p.name}</h4>
+                            <p class="text-pink-500 font-bold text-xl mb-6">${p.price} ฿</p>
+                            <button onclick="addToCart(${p.id})" class="btn-princess w-full py-4 rounded-2xl">
+                                เพิ่มลงกล่องเครื่องประดับ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            cart.push(item);
+            updateUI();
+            
+            // Show float cart
+            const floatCart = document.getElementById('float-cart');
+            floatCart.classList.remove('hidden');
+        }
+
+        function updateUI() {
+            const count = cart.length;
+            document.getElementById('cart-count-nav').innerText = count;
+            document.getElementById('cart-badge').innerText = count;
+            document.getElementById('btn-pay').disabled = count === 0;
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-list');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total-price');
+            
+            if (cart.length === 0) {
+                list.innerHTML = '<p class="text-center text-gray-400 py-10">กล่องเครื่องประดับยังว่างเปล่า...</p>';
+                subtotalEl.innerText = '0 ฿';
+                totalEl.innerText = '0 ฿';
+                return;
+            }
+
+            list.innerHTML = cart.map((item, index) => `
+                <div class="flex justify-between items-center bg-pink-50/50 p-4 rounded-2xl">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">${item.emoji}</span>
+                        <div>
+                            <p class="font-bold text-pink-800">${item.name}</p>
+                            <p class="text-sm text-pink-400">${item.price} ฿</p>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-300 hover:text-red-500">✕</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            subtotalEl.innerText = `${total} ฿`;
+            totalEl.innerText = `${total} ฿`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            updateUI();
+        }
+
+        function resetApp() {
+            cart = [];
+            updateUI();
+            document.getElementById('float-cart').classList.add('hidden');
+            showPage('home');
+        }
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
